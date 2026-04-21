@@ -1,62 +1,85 @@
 ﻿#include <iostream>
+#include <limits>
 
 double add(double, double);
-double substract(double, double);
+double subtract(double, double);
 double multiply(double, double);
-double divise(double, double);
+double divide(double, double);
 
 int main()
 {
-    double result{ 0 };
+    double FirstOperand = 0;
+    double SecondOperand = 0;
+    int Operator = 0;
 
-    //Массив указателей на функции
-    double (*OperationList[4])(double, double) = {add, substract, multiply, divise};
-    
-    std::cout << "Command List:\n1 - '+'\n2 - '-'\n3 - '*'\n4 - '/'\n0 - Exit\n";
+    std::cout << "Operation list:\n1 - '+'\n2 - '-'\n3 - '*'\n4 - '/'\n0 - Exit\n";
 
-    int EnteredCommand;
-    double SecondOperand;
-    while(true)
+    std::cout << "Enter first operand: ";
+    std::cin >> FirstOperand;
+    if (std::cin.fail())
     {
-        std::cout << "Enter command: ";
-        std::cin >> EnteredCommand;
-
-        if (EnteredCommand == 0)
-            break;
-
-        if (EnteredCommand < 1 || EnteredCommand > 4)
-        {
-            std::cout << "Invalid command\n";
-            continue;
-        }
-
-        std::cout << "Enter 2nd operand: ";
-        std::cin >> SecondOperand;
-
-        result = OperationList[EnteredCommand - 1](result, SecondOperand);
-
-        std::cout << "Result: " << result << "\n";
+        std::cout << "Error, invalid input";
+        return 0;
     }
-}
 
-double add(double res, double num)
-{
-    return(res + num);
-}
-double substract(double res, double num)
-{
-    return(res - num);
-}
-double multiply(double res, double num)
-{
-    return(res * num);
-}
-double divise(double res, double num)
-{
-    if (num == 0)
+    std::cout << "Enter second operand: ";
+    std::cin >> SecondOperand;
+    if (std::cin.fail())
     {
-        std::cout << "Division by 0! Operation Cancelled" << "\n";
-        return(res);
+        std::cout << "Error, invalid input";
+        return 0;
     }
-    return(res / num);
+
+    std::cout << "Enter operation code: ";
+    std::cin >> Operator;
+    if (std::cin.fail())
+    {
+        std::cout << "Error, invalid input";
+        return 0;
+    }
+
+    std::cout << "Result: ";
+
+    switch (Operator)
+    {
+    case 1:
+        std::cout << add(FirstOperand, SecondOperand);
+        break;
+    case 2:
+        std::cout << subtract(FirstOperand, SecondOperand);
+        break;
+    case 3:
+        std::cout << multiply(FirstOperand, SecondOperand);
+        break;
+    case 4:
+        std::cout << divide(FirstOperand, SecondOperand);
+        break;
+    }
+
+    return 0;
+}
+
+double add(double a, double b)
+{
+    return a + b;
+}
+
+double subtract(double a, double b)
+{
+    return a - b;
+}
+
+double multiply(double a, double b)
+{
+    return a * b;
+}
+
+double divide(double a, double b)
+{
+    if (b == 0)
+    {
+        std::cout << "Error, division by 0\n";
+        return 0;
+    }
+    return a / b;
 }
